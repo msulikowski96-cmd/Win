@@ -1,0 +1,12 @@
+
+ WebOS 10 – prawdziwy Linux w przeglądarce
+ (jądro 4.15, pakiety Ubuntu 18.04, 32-bit)
+
+ Przydatne polecenia:
+  apt list           lista programów
+  apt install htop   instaluje program
+  apt install python3
+  nano notatka.txt   edytor tekstu
+  ls /mnt/pliki      pliki wgrane z WebOS
+  witaj              ta wiadomość
+

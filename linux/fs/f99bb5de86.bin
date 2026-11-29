@@ -1,0 +1,14 @@
+python3	8530	język programowania Python 3.6
+lua5.3	348	język programowania Lua
+tcc	5246	kompilator języka C (Tiny C Compiler)
+htop	82	podgląd procesów i pamięci
+sqlite3	2130	baza danych SQLite
+figlet	142	duże napisy z liter ASCII
+cmatrix	128	efekt „Matrixa” w terminalu
+bc	194	kalkulator dowolnej precyzji
+sl	131	parowóz jadący przez ekran
+tree	34	drzewo katalogów
+jq	324	przetwarzanie danych JSON
+vim-tiny	843	edytor tekstu Vim
+ncdu	34	analiza zajętego miejsca na dysku
+nethack-console	1690	klasyczna gra roguelike NetHack

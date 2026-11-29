@@ -10,6 +10,12 @@ A small hobby windowing system in the style of Windows 10. It runs in the browse
 - Desktop with icons, a context menu (right-click or press and hold on a phone) and wallpapers
 - Taskbar: Start menu with tiles, search, open-app buttons, clock with calendar, Action Center (full screen, dark mode, brightness, Wi-Fi, etc.)
 - Windows: drag, resize, minimize, maximize (double-tap the title bar or drag it to the top edge)
+- **Terminal Linux – a real Linux system** (Linux 4.15 kernel, Ubuntu 18.04 packages) running in the [v86](https://github.com/copy/v86) x86 emulator right in the browser:
+  - a real shell (`ls`, `cd`, `cat`, `vi`, `nano`, `grep`, `awk`... from busybox),
+  - installing programs with `apt install`, e.g. `python3`, `tcc` (C compiler), `lua5.3`, `sqlite3`, `htop`, `vim`, `nethack`, `figlet` (`apt list` shows everything),
+  - **Upload file** button: a file from your phone appears in Linux in `/mnt/pliki` (e.g. a script or a program for Linux i386),
+  - **Files from Linux** button: download a file saved in `/mnt/pliki` or copy it to WebOS Documents,
+  - special keys bar for the phone (Esc, Tab, Ctrl, arrows).
 - Apps:
   - **File Explorer** (Ten komputer, Dokumenty, Obrazy, Pobrane, Muzyka)
   - **Notepad** (saves files to Dokumenty)
@@ -22,7 +28,14 @@ A small hobby windowing system in the style of Windows 10. It runs in the browse
   - **Recycle Bin**
   - **Settings** (wallpaper, accent color, light/dark mode, 24-hour clock, system reset)
 
-Files and settings are saved in the browser's `localStorage`.
+Files and settings are saved in the browser's `localStorage`. Linux runs in memory: after a restart it starts clean (only `/mnt/pliki` persists for the session).
+
+### What does not work and why
+
+- **Windows programs (.exe)** will not run. A phone browser cannot run Windows, and real Windows 10 is too heavy to emulate in a browser (and its image is licensed). Linux programs for i386 (32-bit) do work.
+- **No internet inside Linux.** Programs are installed from the repository built into WebOS (the `linux/fs` folder), not from the internet.
+- First launch downloads about 13 MB (emulator, kernel, base system). Programs are downloaded only on `apt install` (Python about 8.5 MB).
+- Linux needs a web server. It works on GitHub Pages or after running `python3 -m http.server`, not when `index.html` is opened straight from a file.
 
 ## How to run it on a phone
 
@@ -35,4 +48,12 @@ Files and settings are saved in the browser's `localStorage`.
 
 ### Option 2: locally
 
-Download `index.html` and open it in any browser. No server is needed.
+Download the repository, run `python3 -m http.server 8000` in its folder and open `http://localhost:8000`. The rest of WebOS also works when `index.html` is opened directly, but Linux does not.
+
+## Project structure
+
+- `index.html` – the whole WebOS (HTML, CSS, JavaScript)
+- `v86/` – x86 emulator (BSD-2-Clause license)
+- `vendor/xterm/` – terminal (MIT license)
+- `linux/` – Linux kernel, base system and program repository (sources: `linux/ZRODLA.md`)
+- `tools/linux-build/` – scripts that build the Linux image

@@ -1,0 +1,27 @@
+#!/bin/sh
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+mount -t devtmpfs dev /dev 2>/dev/null
+mkdir -p /dev/pts /dev/shm
+mount -t devpts devpts /dev/pts
+mount -t tmpfs tmpfs /dev/shm
+mount -t tmpfs tmpfs /run
+echo "1 4 1 7" > /proc/sys/kernel/printk
+hostname webos
+ifconfig lo 127.0.0.1 up 2>/dev/null
+for m in fscache 9pnet 9pnet_virtio 9p; do insmod /lib/modules/$m.ko 2>/dev/null; done
+mount -t 9p -o trans=virtio,version=9p2000.L,msize=512000 host9p /mnt/host 2>/dev/null || echo "Uwaga: repozytorium programów i folder /mnt/pliki są niedostępne."
+# Keep the serial terminal size in sync with the WebOS window (written by the host to /mnt/host/.rozmiar)
+(
+  last=""
+  while true; do
+    if [ -f /mnt/host/.rozmiar ]; then
+      s="$(cat /mnt/host/.rozmiar 2>/dev/null)"
+      if [ -n "$s" ] && [ "$s" != "$last" ]; then
+        last="$s"
+        stty -F /dev/ttyS0 rows "${s% *}" cols "${s#* }" 2>/dev/null
+      fi
+    fi
+    sleep 1
+  done
+) &

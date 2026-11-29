@@ -1,0 +1,81 @@
+#!/bin/sh
+# Offline package manager for WebOS: installs programs bundled in /var/cache/apt.
+REPO=/var/cache/apt
+DB=/var/lib/apt
+mkdir -p "$DB"
+TAB="$(printf '\t')"
+cmd="$1"; [ $# -gt 0 ] && shift
+alias_of() {
+  case "$1" in
+    vim|vi-improved) echo vim-tiny ;;
+    nethack) echo nethack-console ;;
+    lua) echo lua5.3 ;;
+    python|python3.6|pip) echo python3 ;;
+    gcc|cc|c) echo tcc ;;
+    *) echo "$1" ;;
+  esac
+}
+installed() { [ -f "$DB/$1.files" ]; }
+postinst() {
+  case "$1" in
+    lua5.3) ln -sf lua5.3 /usr/bin/lua ;;
+    vim-tiny) ln -sf vim.tiny /usr/bin/vim ;;
+    figlet) ln -sf figlet-figlet /usr/bin/figlet ;;
+    nethack-console)
+      ln -sf nethack-console /usr/games/nethack
+      mkdir -p /var/games/nethack/save
+      touch /var/games/nethack/record /var/games/nethack/logfile /var/games/nethack/perm /var/games/nethack/xlogfile
+      chmod -R 777 /var/games/nethack ;;
+  esac
+}
+case "$cmd" in
+  list)
+    echo "Programy w repozytorium WebOS:"
+    while IFS="$TAB" read -r n kb d; do
+      s=""; installed "$n" && s=" [zainstalowany]"
+      printf '  %-16s %5s KB  %s%s\n' "$n" "$kb" "$d" "$s"
+    done < "$REPO/INDEX"
+    echo
+    echo "Instalacja: apt install <nazwa>    Usuwanie: apt remove <nazwa>" ;;
+  search)
+    [ -z "$1" ] && { echo "Użycie: apt search <słowo>"; exit 1; }
+    grep -i -- "$1" "$REPO/INDEX" | while IFS="$TAB" read -r n kb d; do printf '  %-16s %s\n' "$n" "$d"; done ;;
+  install)
+    [ $# -eq 0 ] && { echo "Użycie: apt install <program>   (lista: apt list)"; exit 1; }
+    rc=0
+    for p in "$@"; do
+      p="$(alias_of "$p")"
+      if [ ! -f "$REPO/$p.tar.gz" ]; then echo "E: Nie można znaleźć pakietu $p. Wpisz: apt list"; rc=1; continue; fi
+      if installed "$p"; then echo "$p jest już zainstalowany."; continue; fi
+      echo "Instalowanie $p ($(du -k "$REPO/$p.tar.gz" | cut -f1) KB)..."
+      if tar xzf "$REPO/$p.tar.gz" -C /; then
+        tar tzf "$REPO/$p.tar.gz" | grep -v '/$' | sed 's#^\./#/#' > "$DB/$p.files"
+        postinst "$p"
+        echo "Zainstalowano $p."
+      else
+        echo "E: Instalacja $p nie powiodła się."; rc=1
+      fi
+    done
+    exit $rc ;;
+  remove|purge)
+    [ $# -eq 0 ] && { echo "Użycie: apt remove <program>"; exit 1; }
+    for p in "$@"; do
+      p="$(alias_of "$p")"
+      if ! installed "$p"; then echo "$p nie jest zainstalowany."; continue; fi
+      others="$(ls "$DB"/*.files 2>/dev/null | grep -v "/$p.files$")"
+      while read -r f; do
+        if [ -n "$others" ] && grep -qxF "$f" $others; then continue; fi
+        rm -f "$f"
+      done < "$DB/$p.files"
+      rm -f "$DB/$p.files"
+      echo "Usunięto $p."
+    done ;;
+  update) echo "Lista pakietów jest aktualna." ;;
+  upgrade) echo "Wszystkie pakiety są aktualne." ;;
+  *)
+    echo "apt – instalator programów WebOS"
+    echo "  apt list               lista programów"
+    echo "  apt search <słowo>     szukanie"
+    echo "  apt install <program>  instalacja"
+    echo "  apt remove <program>   usuwanie" ;;
+esac

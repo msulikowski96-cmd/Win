@@ -1,0 +1,9 @@
+export PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/games
+export HOME=/root EDITOR=nano LANG=C.UTF-8 PYTHONIOENCODING=utf-8
+if [ -f /lib/terminfo/x/xterm-256color ] || [ -f /usr/share/terminfo/x/xterm-256color ]; then export TERM=xterm-256color; else export TERM=xterm; fi
+export PS1='\[\033[1;32m\]root@webos\[\033[0m\]:\[\033[1;34m\]\w\[\033[0m\]\$ '
+alias ls='ls --color=auto'
+alias ll='ls -la --color=auto'
+cd "$HOME"
+resize >/dev/null 2>&1 || true
+cat /etc/motd

@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#06122b">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -231,6 +231,25 @@ input[type=color]{width:30px;height:28px;padding:0;border:1px solid var(--win-li
 .cmd-line{display:flex;align-items:baseline}
 .cmd-line span{white-space:pre}
 .cmd-line input{flex:1;min-width:0;border:0;background:transparent;color:inherit;font:inherit;outline:none;padding:0;caret-color:currentColor}
+
+/* linux terminal */
+.lx-term{flex:1;min-height:0;position:relative;background:#0c0c0c;padding:4px 0 0 6px}
+.lx-term .xterm{height:100%}
+.lx-overlay{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  padding:20px;background:#0c0c0c;color:#d6d6d6;text-align:center}
+.lx-overlay .bar{width:min(280px,80%);background:#222;border-color:#3a3a3a}
+.lx-msg{font-size:14px;max-width:440px;line-height:1.5}
+.lx-msg code{font-family:var(--font-mono);background:#222;padding:1px 5px}
+.lx-status{margin-left:auto;padding:0 6px;font-size:12px;color:var(--win-muted);white-space:nowrap}
+.lx-files{flex-direction:column;align-items:stretch;max-height:45%;overflow:auto;gap:4px}
+.lx-file{display:flex;gap:6px;align-items:center}
+.lx-file span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lx-file small{color:var(--win-muted);flex:none}
+.lx-keys{flex:none;display:flex;gap:4px;padding:5px 6px;background:#1b1b1b;overflow-x:auto;scrollbar-width:none}
+.lx-keys::-webkit-scrollbar{display:none}
+.lx-keys button{flex:none;min-width:44px;height:36px;padding:0 8px;border:1px solid #3a3a3a;background:#2a2a2a;color:#eee;border-radius:4px;font:13px var(--font-mono)}
+.lx-keys button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (pointer:fine){.lx-keys{display:none}}
 
 /* tic-tac-toe */
 .ttt{flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px;overflow:auto}
@@ -528,6 +547,7 @@ const ICON = {
   calc: '<svg viewBox="0 0 48 48"><rect x="9" y="4" width="30" height="40" rx="3" fill="#3d4450"/><rect x="13" y="8" width="22" height="9" rx="1" fill="#cfe8ff"/><g fill="#9aa4b2"><rect x="13" y="21" width="5" height="4"/><rect x="21.5" y="21" width="5" height="4"/><rect x="13" y="28" width="5" height="4"/><rect x="21.5" y="28" width="5" height="4"/><rect x="13" y="35" width="5" height="4"/><rect x="21.5" y="35" width="5" height="4"/></g><rect x="30" y="21" width="5" height="18" fill="#ff8c00"/></svg>',
   paint: '<svg viewBox="0 0 48 48"><path d="M24 6C13 6 5 14 5 24c0 9 7 16 14 16 3 0 4.5-2 4.5-4.2 0-2.3-2-3.2-2-5.3 0-2.4 2-4 4.8-4H31c7 0 12-4.4 12-10.5C43 10.5 34.5 6 24 6z" fill="#f5f1e8" stroke="#a39b8a" stroke-width="1.5"/><circle cx="14" cy="21" r="3.5" fill="#e81123"/><circle cx="21" cy="13.5" r="3.5" fill="#ffb900"/><circle cx="31" cy="13.5" r="3.5" fill="#10893e"/><circle cx="37" cy="21" r="3.2" fill="#0078d7"/></svg>',
   settings: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="14.5" fill="none" stroke="#6b7480" stroke-width="7" stroke-dasharray="5.7 5.68"/><circle cx="24" cy="24" r="11.5" fill="none" stroke="#6b7480" stroke-width="5"/></svg>',
+  linux: '<svg viewBox="0 0 48 48"><rect x="4" y="7" width="40" height="34" rx="4" fill="#111" stroke="#2f3a2f" stroke-width="1.5"/><rect x="4" y="7" width="40" height="6" rx="3" fill="#2a2f2a"/><circle cx="9" cy="10" r="1.3" fill="#ff5f56"/><circle cx="13" cy="10" r="1.3" fill="#ffbd2e"/><circle cx="17" cy="10" r="1.3" fill="#27c93f"/><path d="M10 21l6 5-6 5" fill="none" stroke="#3fdc6c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 32h12" stroke="#3fdc6c" stroke-width="2.8" stroke-linecap="round"/></svg>',
   cmd: '<svg viewBox="0 0 48 48"><rect x="4" y="8" width="40" height="32" rx="2" fill="#1e1e1e" stroke="#5a5a5a" stroke-width="1.5"/><rect x="4" y="8" width="40" height="5" fill="#3a3a3a"/><path d="M11 20l6 5-6 5" stroke="#fff" stroke-width="2.6" fill="none"/><path d="M20 31h11" stroke="#fff" stroke-width="2.6"/></svg>',
   bin: '<svg viewBox="0 0 48 48"><path d="M12 15h24l-2.4 27H14.4z" fill="#d7e8f8" stroke="#5a8fc4" stroke-width="1.6"/><rect x="9" y="10" width="30" height="5" rx="1" fill="#8db7e0"/><path d="M19 20v17M24 20v17M29 20v17" stroke="#5a8fc4" stroke-width="1.6"/></svg>',
   binFull: '<svg viewBox="0 0 48 48"><path d="M12 15h24l-2.4 27H14.4z" fill="#d7e8f8" stroke="#5a8fc4" stroke-width="1.6"/><path d="M14 8l9 3-2 5zM24 6h10v8H24z" fill="#fff" stroke="#8a94a3"/><rect x="9" y="12" width="30" height="5" rx="1" fill="#8db7e0"/><path d="M19 22v15M24 22v15M29 22v15" stroke="#5a8fc4" stroke-width="1.6"/></svg>',
@@ -581,7 +601,7 @@ const FOLDERS = [
 ];
 const FS_DEFAULT = {
   'Dokumenty': [
-    {n: 'Witaj.txt', t: 'txt', c: 'Witaj w WebOS 10!\n\nTo mały system okienkowy, który działa w przeglądarce, także na telefonie.\n\nPodpowiedzi:\n- Przeciągaj okna za pasek tytułu.\n- Stuknij dwa razy pasek tytułu, aby zmaksymalizować okno.\n- Przeciągnij okno do górnej krawędzi, aby je zmaksymalizować.\n- Róg w prawym dolnym rogu okna zmienia jego rozmiar.\n- Przytrzymaj palec na pulpicie, aby otworzyć menu kontekstowe.\n- Ikona w prawym rogu paska zadań otwiera Centrum akcji (pełny ekran, tryb nocny, jasność).\n\nPliki i ustawienia zapisują się w pamięci tej przeglądarki.'},
+    {n: 'Witaj.txt', t: 'txt', c: 'Witaj w WebOS 10!\n\nTo mały system okienkowy, który działa w przeglądarce, także na telefonie.\n\nPodpowiedzi:\n- Przeciągaj okna za pasek tytułu.\n- Stuknij dwa razy pasek tytułu, aby zmaksymalizować okno.\n- Przeciągnij okno do górnej krawędzi, aby je zmaksymalizować.\n- Róg w prawym dolnym rogu okna zmienia jego rozmiar.\n- Przytrzymaj palec na pulpicie, aby otworzyć menu kontekstowe.\n- Ikona w prawym rogu paska zadań otwiera Centrum akcji (pełny ekran, tryb nocny, jasność).\n- „Terminal Linux” uruchamia prawdziwy system Linux. Programy instalujesz w nim poleceniem apt install, np. apt install python3.\n\nPliki i ustawienia zapisują się w pamięci tej przeglądarki.'},
     {n: 'Lista zakupów.txt', t: 'txt', c: '- chleb\n- mleko\n- jajka\n- kawa\n- jabłka\n- ser'},
     {n: 'Pomysły.txt', t: 'txt', c: 'Rzeczy do zrobienia w WebOS:\n1. Narysować coś w Paincie i zapisać w Obrazach.\n2. Wpisać "help" w Wierszu polecenia.\n3. Wygrać z komputerem w kółko i krzyżyk.'}
   ],
@@ -891,7 +911,7 @@ document.addEventListener('keydown', e => {
 });
 
 /* start menu */
-const START_APPS = ['explorer', 'about', 'calc', 'bin', 'ttt', 'notepad', 'paint', 'settings', 'cmd', 'photos', 'clock'];
+const START_APPS = ['explorer', 'about', 'calc', 'bin', 'ttt', 'notepad', 'paint', 'settings', 'cmd', 'linux', 'photos', 'clock'];
 function renderStart() {
   const el = $('#start');
   const apps = START_APPS.map(id => ({id, ...APPS[id]})).sort((a, b) => a.title.localeCompare(b.title, 'pl'));
@@ -923,7 +943,8 @@ function renderStart() {
         </div>
         <h4>Twórz i graj</h4>
         <div class="tiles">
-          <button class="tile wide" data-app="paint">${ICON.paint}<span>Paint</span></button>
+          <button class="tile wide" data-app="linux" style="background:#1a1d1a">${ICON.linux}<span>Terminal Linux</span></button>
+          <button class="tile" data-app="paint">${ICON.paint}<span>Paint</span></button>
           <button class="tile" data-app="photos">${ICON.photos}<span>Zdjęcia</span></button>
           <button class="tile" data-app="ttt">${ICON.ttt}<span>Kółko i krzyżyk</span></button>
           <button class="tile" data-app="cmd">${ICON.cmd}<span>Wiersz polecenia</span></button>
@@ -1119,6 +1140,7 @@ on('settings', () => { lastMin = ''; tick(); });
 const DESK = [
   {label: 'Ten komputer', icon: 'pc', app: 'explorer', opts: {path: 'pc'}},
   {label: 'Kosz', icon: 'bin', app: 'bin'},
+  {label: 'Terminal Linux', icon: 'linux', app: 'linux'},
   {label: 'Dokumenty', icon: 'folderDocs', app: 'explorer', opts: {path: 'Dokumenty'}},
   {label: 'Notatnik', icon: 'notepad', app: 'notepad'},
   {label: 'Kalkulator', icon: 'calc', app: 'calc'},
@@ -1590,17 +1612,17 @@ APPS.cmd = {
     const prompt = () => `C:\\Users\\Użytkownik${cwd ? '\\' + cwd : ''}>`;
     const print = s => { out.textContent += s + '\n'; box.scrollTop = box.scrollHeight; };
     const setPrompt = () => { pr.textContent = prompt(); };
-    print('WebOS [Wersja 10.0.1]\n(c) Projekt hobbystyczny. Wpisz „help”, aby zobaczyć listę poleceń.\n');
+    print('WebOS [Wersja 10.0.1]\n(c) Projekt hobbystyczny. Wpisz „help”, aby zobaczyć listę poleceń.\nTo jest symulacja. Prawdziwy system Linux otworzysz poleceniem „linux”.\n');
     setPrompt();
     const findFolder = n => FOLDERS.find(f => f.id.toLowerCase() === n.toLowerCase());
-    const APPCMD = {notepad: 'notepad', calc: 'calc', paint: 'paint', mspaint: 'paint', explorer: 'explorer', settings: 'settings', control: 'settings', winver: 'about', ttt: 'ttt', photos: 'photos', clock: 'clock'};
+    const APPCMD = {notepad: 'notepad', calc: 'calc', paint: 'paint', mspaint: 'paint', explorer: 'explorer', settings: 'settings', control: 'settings', winver: 'about', ttt: 'ttt', photos: 'photos', clock: 'clock', linux: 'linux', bash: 'linux', wsl: 'linux'};
     function run(line) {
       const [c0, ...args] = line.trim().split(/\s+/);
       const c = (c0 || '').toLowerCase(), arg = args.join(' ');
       if (!c) return;
       if (APPCMD[c]) { openApp(APPCMD[c]); return; }
       switch (c) {
-        case 'help': print('Dostępne polecenia:\n  help            wyświetla tę listę\n  cls             czyści ekran\n  dir             wyświetla zawartość folderu\n  cd <folder>     zmienia folder (cd .. wraca)\n  type <plik>     wyświetla zawartość pliku\n  echo <tekst>    wypisuje tekst\n  date, time      bieżąca data i godzina\n  ver             wersja systemu\n  whoami          nazwa użytkownika\n  color <0-f>     zmienia kolor tekstu, np. color a\n  ping <adres>    test sieci (symulacja)\n  start <aplikacja>  notepad, calc, paint, explorer, settings, winver, ttt\n  shutdown        zamyka system\n  exit            zamyka okno'); break;
+        case 'help': print('Dostępne polecenia:\n  help            wyświetla tę listę\n  cls             czyści ekran\n  dir             wyświetla zawartość folderu\n  cd <folder>     zmienia folder (cd .. wraca)\n  type <plik>     wyświetla zawartość pliku\n  echo <tekst>    wypisuje tekst\n  date, time      bieżąca data i godzina\n  ver             wersja systemu\n  whoami          nazwa użytkownika\n  color <0-f>     zmienia kolor tekstu, np. color a\n  ping <adres>    test sieci (symulacja)\n  linux           otwiera prawdziwy terminal Linux\n  start <aplikacja>  notepad, calc, paint, explorer, settings, winver, ttt\n  shutdown        zamyka system\n  exit            zamyka okno'); break;
         case 'cls': out.textContent = ''; break;
         case 'dir': {
           print(` Katalog: ${prompt().slice(0, -1)}\n`);
@@ -1660,6 +1682,219 @@ APPS.cmd = {
     });
     box.addEventListener('click', () => { if (!getSelection().toString()) inp.focus(); });
     if (!coarse.matches) setTimeout(() => inp.focus(), 50);
+  }
+};
+
+/* Linux terminal: a real Linux kernel running in the v86 x86 emulator */
+const loadedScripts = {};
+function loadScript(src) {
+  return loadedScripts[src] || (loadedScripts[src] = new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = res;
+    s.onerror = () => { delete loadedScripts[src]; rej(new Error('Nie udało się wczytać pliku ' + src)); };
+    document.head.appendChild(s);
+  }));
+}
+function loadCSS(href) {
+  if ($(`link[href="${href}"]`)) return;
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; document.head.appendChild(l);
+}
+const fmtSize = n => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(0) + ' KB' : (n / 1048576).toFixed(1).replace('.', ',') + ' MB';
+APPS.linux = {
+  title: 'Terminal Linux', icon: 'linux', single: true, w: 780, h: 500, kw: 'linux bash terminal konsola shell python apt',
+  init(w) {
+    const KEYS = [['Esc', '\x1b'], ['Tab', '\t'], ['Ctrl', 'ctrl'], ['Ctrl+C', '\x03'], ['↑', '\x1b[A'], ['↓', '\x1b[B'], ['←', '\x1b[D'], ['→', '\x1b[C'],
+      ['|', '|'], ['/', '/'], ['-', '-'], ['~', '~'], ['*', '*'], ['>', '>'], ['Ctrl+D', '\x04'], ['Ctrl+X', '\x18']];
+    w.body.innerHTML = `<div class="toolbar">
+        <button data-a="up" disabled>Wgraj plik</button><button data-a="files" disabled>Pliki z Linuxa</button><button data-a="restart" disabled>Uruchom ponownie</button>
+        <span class="lx-status"></span><input type="file" id="lx-file-${w.id}" multiple hidden>
+      </div>
+      <div class="lx-files inline-form" hidden></div>
+      <div class="lx-term"><div class="lx-overlay"><div class="dots"><i></i><i></i><i></i><i></i><i></i></div><div class="lx-msg">Wczytywanie emulatora…</div><div class="bar"><i style="width:0"></i></div></div></div>
+      <div class="lx-keys" role="toolbar" aria-label="Klawisze specjalne">${KEYS.map(([l, k]) => `<button data-k="${esc(k)}" ${k === 'ctrl' ? 'aria-pressed="false"' : ''}>${esc(l)}</button>`).join('')}</div>`;
+    const box = $('.lx-term', w.body), overlay = $('.lx-overlay', w.body), msg = $('.lx-msg', w.body), bar = $('.lx-overlay .bar i', w.body);
+    const filesEl = $('.lx-files', w.body), fileInput = $('input[type=file]', w.body);
+    const status = t => { $('.lx-status', w.body).textContent = t; };
+    let emu = null, term = null, fit = null, ro = null, ctrl = false, booted = false, dead = false, pending = [], raf = 0, lastSize = '';
+    const enc = new TextEncoder();
+    const setButtons = on => $$('.toolbar button', w.body).forEach(b => b.disabled = !on);
+    const showOverlay = (text, spinner = true, html = false) => {
+      overlay.hidden = false;
+      $('.dots', overlay).hidden = !spinner;
+      bar.parentElement.hidden = !spinner;
+      if (html) msg.innerHTML = text; else msg.textContent = text;
+    };
+    const fail = (text) => { showOverlay(text, false, true); status('Zatrzymany'); };
+    const send = s => { if (emu) emu.serial0_send(String.fromCharCode(...enc.encode(s))); };
+    const pushSize = () => {
+      if (!term || !emu || !booted) return;
+      const s = `${term.rows} ${term.cols}`;
+      if (s === lastSize) return;
+      lastSize = s;
+      emu.create_file('/.rozmiar', enc.encode(s)).catch(() => {});
+    };
+    const refit = () => { if (!fit || !box.clientWidth || !box.clientHeight) return; try { fit.fit(); } catch (e) {} pushSize(); };
+    const flush = () => { raf = 0; if (term && pending.length) { term.write(new Uint8Array(pending)); pending = []; } };
+
+    async function boot() {
+      if (location.protocol === 'file:') {
+        fail('Linux potrzebuje serwera WWW, bo przeglądarka nie pozwala stronie otwartej z pliku wczytać emulatora.<br><br>Otwórz WebOS przez GitHub Pages albo uruchom w folderze projektu <code>python3 -m http.server</code> i wejdź na <code>http://localhost:8000</code>.');
+        return;
+      }
+      status('Wczytywanie…');
+      try {
+        loadCSS('vendor/xterm/xterm.css');
+        await Promise.all([loadScript('vendor/xterm/xterm.js'), loadScript('v86/libv86.js')]);
+        await loadScript('vendor/xterm/addon-fit.js');
+      } catch (e) {
+        fail('Nie udało się wczytać emulatora Linuxa. Ta wersja WebOS nie zawiera plików systemu (np. podgląd w czacie).<br><br>Otwórz WebOS przez GitHub Pages, żeby uruchomić prawdziwego Linuxa.');
+        return;
+      }
+      if (dead) return;
+      const FitCtor = window.FitAddon && (window.FitAddon.FitAddon || window.FitAddon);
+      term = new window.Terminal({
+        fontFamily: '"Cascadia Mono", Consolas, "DejaVu Sans Mono", Menlo, "Roboto Mono", monospace',
+        fontSize: coarse.matches ? 13 : 14, cursorBlink: true, scrollback: 3000,
+        theme: {background: '#0c0c0c', foreground: '#d4d4d4', cursor: '#ffffff', selectionBackground: '#3a5f8a'}
+      });
+      fit = new FitCtor();
+      term.loadAddon(fit);
+      term.open(box);
+      refit();
+      ro = new ResizeObserver(() => refit());
+      ro.observe(box);
+      term.onData(d => {
+        if (!emu) return;
+        if (ctrl && d.length === 1) {
+          const c = d.toUpperCase().charCodeAt(0);
+          if (c >= 64 && c <= 95) d = String.fromCharCode(c - 64);
+          setCtrl(false);
+        }
+        send(d);
+      });
+      startEmu();
+    }
+    function startEmu() {
+      booted = false; lastSize = '';
+      showOverlay('Pobieranie systemu Linux…');
+      status('Pobieranie…');
+      try {
+        emu = new window.V86({
+          wasm_path: 'v86/v86.wasm',
+          memory_size: 256 * 1024 * 1024,
+          vga_memory_size: 2 * 1024 * 1024,
+          bios: {url: 'v86/seabios.bin'},
+          vga_bios: {url: 'v86/vgabios.bin'},
+          bzimage: {url: 'linux/vmlinuz.bin'},
+          initrd: {url: 'linux/initrd.img'},
+          cmdline: 'console=ttyS0 quiet tsc=reliable mitigations=off random.trust_cpu=on',
+          filesystem: {basefs: 'linux/fs.json', baseurl: 'linux/fs/'},
+          autostart: true, disable_keyboard: true, disable_mouse: true, disable_speaker: true
+        });
+      } catch (e) {
+        fail('Nie udało się uruchomić emulatora: ' + esc(e.message));
+        return;
+      }
+      emu.add_listener('download-progress', e => {
+        if (!e.lengthComputable || !e.total) return;
+        msg.textContent = `Pobieranie systemu Linux (${e.file_index + 1}/${e.file_count}): ${fmtSize(e.loaded)} z ${fmtSize(e.total)}`;
+        bar.style.width = (100 * e.loaded / e.total).toFixed(1) + '%';
+      });
+      emu.add_listener('download-error', () => fail('Nie udało się pobrać plików systemu. Sprawdź połączenie z internetem i kliknij „Uruchom ponownie”.'));
+      emu.add_listener('emulator-ready', () => { msg.textContent = 'Uruchamianie jądra Linuxa…'; bar.style.width = '100%'; status('Uruchamianie…'); });
+      let tail = '';
+      emu.add_listener('serial0-output-byte', b => {
+        pending.push(b);
+        if (!raf) raf = requestAnimationFrame(flush);
+        if (!booted) {
+          if (!overlay.hidden) overlay.hidden = true;
+          tail = (tail + String.fromCharCode(b)).slice(-4);
+          if (tail.includes('# ')) {
+            booted = true;
+            setButtons(true);
+            status('Działa');
+            refit(); pushSize();
+            if (!coarse.matches) term.focus();
+          }
+        }
+      });
+      setButtons(false);
+      $('[data-a="restart"]', w.body).disabled = false;
+    }
+    function setCtrl(v) { ctrl = v; const b = $('[data-k="ctrl"]', w.body); if (b) b.setAttribute('aria-pressed', v); }
+    async function showFiles() {
+      if (!filesEl.hidden) { filesEl.hidden = true; return; }
+      let names = [];
+      try { names = (emu.fs9p.read_dir('/pliki') || []).filter(n => n !== '.' && n !== '..'); } catch (e) {}
+      const rows = [];
+      for (const n of names.sort((a, b) => a.localeCompare(b, 'pl'))) {
+        try { const st = emu.fs9p.SearchPath('/pliki/' + n); const ino = emu.fs9p.inodes[st.id]; if (emu.fs9p.IsDirectory(st.id)) continue; rows.push([n, ino.size]); } catch (e) { rows.push([n, 0]); }
+      }
+      filesEl.innerHTML = `<div class="muted">Folder <b>/mnt/pliki</b> w Linuxie. Zapisz tam plik (np. <code>cp wynik.txt /mnt/pliki/</code>), żeby go pobrać.</div>` +
+        (rows.length ? rows.map(([n, s]) => `<div class="lx-file"><span>${esc(n)}</span><small>${fmtSize(s)}</small><button class="btn-line" data-get="${esc(n)}">Pobierz</button>${s < 512000 ? `<button class="btn-line" data-doc="${esc(n)}">Do Dokumentów</button>` : ''}</div>`).join('') : '<div class="muted">Folder jest pusty.</div>');
+      filesEl.hidden = false;
+    }
+    w.body.addEventListener('click', async e => {
+      const k = e.target.closest('[data-k]');
+      if (k) {
+        const v = k.dataset.k;
+        if (v === 'ctrl') setCtrl(!ctrl); else { send(v); setCtrl(false); }
+        if (term) term.focus();
+        return;
+      }
+      const g = e.target.closest('[data-get]');
+      if (g) {
+        try {
+          const data = await emu.read_file('/pliki/' + g.dataset.get);
+          const url = URL.createObjectURL(new Blob([data]));
+          const l = document.createElement('a'); l.href = url; l.download = g.dataset.get;
+          document.body.appendChild(l); l.click(); l.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+        } catch (err) { notify('Terminal Linux', 'Nie udało się odczytać pliku.', 'linux'); }
+        return;
+      }
+      const d = e.target.closest('[data-doc]');
+      if (d) {
+        try {
+          const data = await emu.read_file('/pliki/' + d.dataset.doc);
+          let name = d.dataset.doc; if (!/\.txt$/i.test(name)) name += '.txt';
+          const ok = putFile('Dokumenty', {n: name, t: 'txt', c: new TextDecoder().decode(data)});
+          notify('Terminal Linux', ok ? `Skopiowano „${name}” do Dokumentów WebOS.` : 'Brak miejsca w pamięci przeglądarki.', 'linux');
+        } catch (err) { notify('Terminal Linux', 'Nie udało się odczytać pliku.', 'linux'); }
+        return;
+      }
+      const a = e.target.closest('[data-a]')?.dataset.a;
+      if (a === 'up') fileInput.click();
+      if (a === 'files') showFiles();
+      if (a === 'restart') {
+        filesEl.hidden = true;
+        if (emu) { try { emu.destroy(); } catch (err) {} emu = null; }
+        if (term) term.reset();
+        pending = [];
+        if (window.V86) startEmu(); else boot();
+      }
+    });
+    fileInput.addEventListener('change', async () => {
+      const names = [];
+      for (const f of fileInput.files) {
+        const name = f.name.replace(/[\/\\]/g, '_');
+        try { await emu.create_file('/pliki/' + name, new Uint8Array(await f.arrayBuffer())); names.push(name); }
+        catch (err) { notify('Terminal Linux', `Nie udało się wgrać „${name}”.`, 'linux'); }
+      }
+      fileInput.value = '';
+      if (names.length) {
+        notify('Terminal Linux', `Wgrano do /mnt/pliki: ${names.join(', ')}`, 'linux');
+        if (!filesEl.hidden) { filesEl.hidden = true; showFiles(); }
+      }
+    });
+    w.cleanup.push(() => {
+      dead = true;
+      if (ro) ro.disconnect();
+      if (emu) { try { emu.destroy(); } catch (e) {} emu = null; }
+      if (term) { try { term.dispose(); } catch (e) {} term = null; }
+    });
+    boot();
   }
 };
 

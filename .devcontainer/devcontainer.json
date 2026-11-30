@@ -1,0 +1,26 @@
+{
+  "name": "Ubuntu z pulpitem (WebOS)",
+  "image": "mcr.microsoft.com/devcontainers/base:1-ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "password": "noPassword",
+      "webPort": "6080",
+      "vncPort": "5901"
+    }
+  },
+  "runArgs": ["--shm-size=1g"],
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": {
+      "label": "Pulpit Ubuntu",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postAttachCommand": "bash .devcontainer/pokaz-adres.sh",
+  "customizations": {
+    "codespaces": {
+      "openFiles": ["OTWORZ-UBUNTU.md"]
+    }
+  }
+}

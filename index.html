@@ -251,6 +251,19 @@ input[type=color]{width:30px;height:28px;padding:0;border:1px solid var(--win-li
 .lx-keys button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 @media (pointer:fine){.lx-keys{display:none}}
 
+/* cloud ubuntu */
+.cloud{padding:16px 18px 22px;overflow:auto;display:flex;flex-direction:column;gap:12px;line-height:1.5}
+.cloud h2{margin:0;font-size:22px;font-weight:300}
+.cloud ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.cloud code{font-family:var(--font-mono);background:var(--win-sub);border:1px solid var(--win-line);padding:0 4px;font-size:12.5px;word-break:break-all}
+.btn-link{display:inline-block;text-decoration:none;text-align:center;background:var(--accent);color:#fff;padding:11px 20px;border-radius:3px;font-size:15px}
+.btn-link:hover{filter:brightness(1.1)}
+.cloud details{border:1px solid var(--win-line);padding:8px 12px}
+.cloud summary{cursor:default;font-weight:600}
+.cloud .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.cloud .row .field{flex:1 1 140px}
+.cloud .warn{border-left:3px solid #c19c00;background:var(--win-sub);padding:8px 12px;font-size:13px}
+
 /* tic-tac-toe */
 .ttt{flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px;overflow:auto}
 .ttt-score{display:flex;gap:18px;font-size:13px;color:var(--win-muted)}
@@ -548,6 +561,7 @@ const ICON = {
   paint: '<svg viewBox="0 0 48 48"><path d="M24 6C13 6 5 14 5 24c0 9 7 16 14 16 3 0 4.5-2 4.5-4.2 0-2.3-2-3.2-2-5.3 0-2.4 2-4 4.8-4H31c7 0 12-4.4 12-10.5C43 10.5 34.5 6 24 6z" fill="#f5f1e8" stroke="#a39b8a" stroke-width="1.5"/><circle cx="14" cy="21" r="3.5" fill="#e81123"/><circle cx="21" cy="13.5" r="3.5" fill="#ffb900"/><circle cx="31" cy="13.5" r="3.5" fill="#10893e"/><circle cx="37" cy="21" r="3.2" fill="#0078d7"/></svg>',
   settings: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="14.5" fill="none" stroke="#6b7480" stroke-width="7" stroke-dasharray="5.7 5.68"/><circle cx="24" cy="24" r="11.5" fill="none" stroke="#6b7480" stroke-width="5"/></svg>',
   linux: '<svg viewBox="0 0 48 48"><rect x="4" y="7" width="40" height="34" rx="4" fill="#111" stroke="#2f3a2f" stroke-width="1.5"/><rect x="4" y="7" width="40" height="6" rx="3" fill="#2a2f2a"/><circle cx="9" cy="10" r="1.3" fill="#ff5f56"/><circle cx="13" cy="10" r="1.3" fill="#ffbd2e"/><circle cx="17" cy="10" r="1.3" fill="#27c93f"/><path d="M10 21l6 5-6 5" fill="none" stroke="#3fdc6c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 32h12" stroke="#3fdc6c" stroke-width="2.8" stroke-linecap="round"/></svg>',
+  cloud: '<svg viewBox="0 0 48 48"><path d="M14 36a9 9 0 0 1-1.5-17.9A11 11 0 0 1 34 15.5 9.5 9.5 0 0 1 35 36z" fill="#e95420"/><rect x="17" y="21" width="14" height="10" rx="1.5" fill="#fff"/><path d="M19.5 24l2.5 2-2.5 2" fill="none" stroke="#e95420" stroke-width="1.6"/><path d="M24 28.5h4" stroke="#e95420" stroke-width="1.6"/></svg>',
   cmd: '<svg viewBox="0 0 48 48"><rect x="4" y="8" width="40" height="32" rx="2" fill="#1e1e1e" stroke="#5a5a5a" stroke-width="1.5"/><rect x="4" y="8" width="40" height="5" fill="#3a3a3a"/><path d="M11 20l6 5-6 5" stroke="#fff" stroke-width="2.6" fill="none"/><path d="M20 31h11" stroke="#fff" stroke-width="2.6"/></svg>',
   bin: '<svg viewBox="0 0 48 48"><path d="M12 15h24l-2.4 27H14.4z" fill="#d7e8f8" stroke="#5a8fc4" stroke-width="1.6"/><rect x="9" y="10" width="30" height="5" rx="1" fill="#8db7e0"/><path d="M19 20v17M24 20v17M29 20v17" stroke="#5a8fc4" stroke-width="1.6"/></svg>',
   binFull: '<svg viewBox="0 0 48 48"><path d="M12 15h24l-2.4 27H14.4z" fill="#d7e8f8" stroke="#5a8fc4" stroke-width="1.6"/><path d="M14 8l9 3-2 5zM24 6h10v8H24z" fill="#fff" stroke="#8a94a3"/><rect x="9" y="12" width="30" height="5" rx="1" fill="#8db7e0"/><path d="M19 22v15M24 22v15M29 22v15" stroke="#5a8fc4" stroke-width="1.6"/></svg>',
@@ -911,7 +925,7 @@ document.addEventListener('keydown', e => {
 });
 
 /* start menu */
-const START_APPS = ['explorer', 'about', 'calc', 'bin', 'ttt', 'notepad', 'paint', 'settings', 'cmd', 'linux', 'photos', 'clock'];
+const START_APPS = ['explorer', 'about', 'calc', 'bin', 'ttt', 'notepad', 'paint', 'settings', 'cmd', 'linux', 'cloud', 'photos', 'clock'];
 function renderStart() {
   const el = $('#start');
   const apps = START_APPS.map(id => ({id, ...APPS[id]})).sort((a, b) => a.title.localeCompare(b.title, 'pl'));
@@ -1141,6 +1155,7 @@ const DESK = [
   {label: 'Ten komputer', icon: 'pc', app: 'explorer', opts: {path: 'pc'}},
   {label: 'Kosz', icon: 'bin', app: 'bin'},
   {label: 'Terminal Linux', icon: 'linux', app: 'linux'},
+  {label: 'Ubuntu (chmura)', icon: 'cloud', app: 'cloud'},
   {label: 'Dokumenty', icon: 'folderDocs', app: 'explorer', opts: {path: 'Dokumenty'}},
   {label: 'Notatnik', icon: 'notepad', app: 'notepad'},
   {label: 'Kalkulator', icon: 'calc', app: 'calc'},
@@ -1615,14 +1630,14 @@ APPS.cmd = {
     print('WebOS [Wersja 10.0.1]\n(c) Projekt hobbystyczny. Wpisz „help”, aby zobaczyć listę poleceń.\nTo jest symulacja. Prawdziwy system Linux otworzysz poleceniem „linux”.\n');
     setPrompt();
     const findFolder = n => FOLDERS.find(f => f.id.toLowerCase() === n.toLowerCase());
-    const APPCMD = {notepad: 'notepad', calc: 'calc', paint: 'paint', mspaint: 'paint', explorer: 'explorer', settings: 'settings', control: 'settings', winver: 'about', ttt: 'ttt', photos: 'photos', clock: 'clock', linux: 'linux', bash: 'linux', wsl: 'linux'};
+    const APPCMD = {notepad: 'notepad', calc: 'calc', paint: 'paint', mspaint: 'paint', explorer: 'explorer', settings: 'settings', control: 'settings', winver: 'about', ttt: 'ttt', photos: 'photos', clock: 'clock', linux: 'linux', bash: 'linux', wsl: 'linux', ubuntu: 'cloud', codespaces: 'cloud'};
     function run(line) {
       const [c0, ...args] = line.trim().split(/\s+/);
       const c = (c0 || '').toLowerCase(), arg = args.join(' ');
       if (!c) return;
       if (APPCMD[c]) { openApp(APPCMD[c]); return; }
       switch (c) {
-        case 'help': print('Dostępne polecenia:\n  help            wyświetla tę listę\n  cls             czyści ekran\n  dir             wyświetla zawartość folderu\n  cd <folder>     zmienia folder (cd .. wraca)\n  type <plik>     wyświetla zawartość pliku\n  echo <tekst>    wypisuje tekst\n  date, time      bieżąca data i godzina\n  ver             wersja systemu\n  whoami          nazwa użytkownika\n  color <0-f>     zmienia kolor tekstu, np. color a\n  ping <adres>    test sieci (symulacja)\n  linux           otwiera prawdziwy terminal Linux\n  start <aplikacja>  notepad, calc, paint, explorer, settings, winver, ttt\n  shutdown        zamyka system\n  exit            zamyka okno'); break;
+        case 'help': print('Dostępne polecenia:\n  help            wyświetla tę listę\n  cls             czyści ekran\n  dir             wyświetla zawartość folderu\n  cd <folder>     zmienia folder (cd .. wraca)\n  type <plik>     wyświetla zawartość pliku\n  echo <tekst>    wypisuje tekst\n  date, time      bieżąca data i godzina\n  ver             wersja systemu\n  whoami          nazwa użytkownika\n  color <0-f>     zmienia kolor tekstu, np. color a\n  ping <adres>    test sieci (symulacja)\n  linux           otwiera prawdziwy terminal Linux (emulator, bez internetu)\n  ubuntu          pełny Ubuntu w chmurze z Wine i Firefoksem\n  start <aplikacja>  notepad, calc, paint, explorer, settings, winver, ttt\n  shutdown        zamyka system\n  exit            zamyka okno'); break;
         case 'cls': out.textContent = ''; break;
         case 'dir': {
           print(` Katalog: ${prompt().slice(0, -1)}\n`);
@@ -1895,6 +1910,36 @@ APPS.linux = {
       if (term) { try { term.dispose(); } catch (e) {} term = null; }
     });
     boot();
+  }
+};
+
+/* Ubuntu in the cloud: opens a GitHub Codespace defined in .devcontainer/ of this repository */
+APPS.cloud = {
+  title: 'Ubuntu (chmura)', icon: 'cloud', single: true, w: 560, h: 560, kw: 'ubuntu linux wine exe firefox codespaces pulpit chmura',
+  init(w) {
+    const cfg = Object.assign({repo: 'msulikowski96-cmd/Win', branch: 'ccr-b925c7a5-syfddu'}, store.get('cloud', {}));
+    const url = () => `https://codespaces.new/${cfg.repo.trim()}${cfg.branch.trim() ? '/tree/' + encodeURIComponent(cfg.branch.trim()) : ''}?quickstart=1`;
+    w.body.innerHTML = `<div class="cloud">
+      <h2>Normalny Ubuntu w przeglądarce</h2>
+      <div>Prawdziwy komputer z Ubuntu 24.04 (64-bit) w chmurze GitHuba, z pulpitem graficznym, Firefoksem i internetem. Telefon tylko wyświetla obraz.
+      Zainstalujesz tam dowolny program z <code>apt</code>, a wiele programów <b>.exe</b> uruchomisz przez Wine.</div>
+      <a class="btn-link" target="_blank" rel="noopener noreferrer">Otwórz Ubuntu w Codespaces</a>
+      <ol>
+        <li>Zaloguj się na GitHub i kliknij <b>Create new codespace</b>. Pierwsze uruchomienie z instalacją trwa kilka minut.</li>
+        <li>Gdy w terminalu pojawi się „Gotowe”, otwórz adres <code>…-6080.app.github.dev</code> z terminala w nowej karcie (albo zakładka <b>Porty</b>, port 6080, ikona globusa).</li>
+        <li>Na pulpicie przytrzymaj palec w tło. Z menu uruchomisz Firefoksa, terminal i <b>Uruchom program .exe</b>.</li>
+        <li>Program .exe pobierz Firefoksem z internetu i wskaż go w oknie „Uruchom program .exe”.</li>
+      </ol>
+      <div class="warn">Konta bezpłatne mają miesięczny limit godzin Codespaces, a po 30 minutach bez aktywności maszyna się wyłącza. Zatrzymaj lub usuń ją na github.com/codespaces, gdy skończysz. Wine nie uruchamia wszystkich programów (np. gier z zabezpieczeniem antycheat).</div>
+      <details><summary>Inne repozytorium lub gałąź</summary>
+        <div class="row"><input class="field" id="cl-repo-${w.id}" aria-label="Repozytorium (właściciel/nazwa)"><input class="field" id="cl-branch-${w.id}" aria-label="Gałąź" placeholder="gałąź (puste = domyślna)"></div>
+        <div class="muted" style="margin-top:6px">Folder <code>.devcontainer</code> musi być w tej gałęzi.</div>
+      </details></div>`;
+    const a = $('.btn-link', w.body), repo = $(`#cl-repo-${w.id}`, w.body), br = $(`#cl-branch-${w.id}`, w.body);
+    repo.value = cfg.repo; br.value = cfg.branch;
+    const upd = () => { cfg.repo = repo.value || cfg.repo; cfg.branch = br.value; a.href = url(); store.set('cloud', cfg); };
+    repo.addEventListener('input', upd); br.addEventListener('input', upd);
+    a.href = url();
   }
 };
 

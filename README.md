@@ -16,6 +16,7 @@ A small hobby windowing system in the style of Windows 10. It runs in the browse
   - **Upload file** button: a file from your phone appears in Linux in `/mnt/pliki` (e.g. a script or a program for Linux i386),
   - **Files from Linux** button: download a file saved in `/mnt/pliki` or copy it to WebOS Documents,
   - special keys bar for the phone (Esc, Tab, Ctrl, arrows).
+- **Ubuntu (chmura)** – a full Ubuntu 24.04 desktop (64-bit) in a [GitHub Codespace](https://github.com/features/codespaces), shown in the phone browser through noVNC. It has internet, Firefox, `apt install` for anything, and **Wine** for running many Windows `.exe` programs. The configuration is in `.devcontainer/`; the app in WebOS opens it with one button. See `OTWORZ-UBUNTU.md` for the steps.
 - Apps:
   - **File Explorer** (Ten komputer, Dokumenty, Obrazy, Pobrane, Muzyka)
   - **Notepad** (saves files to Dokumenty)
@@ -32,7 +33,7 @@ Files and settings are saved in the browser's `localStorage`. Linux runs in memo
 
 ### What does not work and why
 
-- **Windows programs (.exe)** will not run. A phone browser cannot run Windows, and real Windows 10 is too heavy to emulate in a browser (and its image is licensed). Linux programs for i386 (32-bit) do work.
+- **Windows programs (.exe)** do not run in the in-browser Terminal Linux or anywhere on the phone itself. Use **Ubuntu (chmura)** with Wine instead: many programs work, but not all (check https://appdb.winehq.org). Real Windows 10 cannot be emulated in a browser and its image is licensed.
 - **No internet inside Linux.** Programs are installed from the repository built into WebOS (the `linux/fs` folder), not from the internet.
 - First launch downloads about 13 MB (emulator, kernel, base system). Programs are downloaded only on `apt install` (Python about 8.5 MB).
 - Linux needs a web server. It works on GitHub Pages or after running `python3 -m http.server`, not when `index.html` is opened straight from a file.
@@ -57,3 +58,9 @@ Download the repository, run `python3 -m http.server 8000` in its folder and ope
 - `vendor/xterm/` – terminal (MIT license)
 - `linux/` – Linux kernel, base system and program repository (sources: `linux/ZRODLA.md`)
 - `tools/linux-build/` – scripts that build the Linux image
+- `.devcontainer/` – Codespace with an Ubuntu desktop, Firefox and Wine (not tested end to end, see below)
+- `OTWORZ-UBUNTU.md` – instructions shown when the Codespace opens
+
+## Notes on the Ubuntu Codespace
+
+The `.devcontainer/` setup was validated statically (valid JSON, shell syntax, the Wine and tool packages resolve on Ubuntu 24.04), but it has **not been run in a real Codespace** from the environment it was written in. The first start may need small fixes. If something fails, open the Codespace terminal and read the log (`Cmd/Ctrl+Shift+P`, then *View Creation Log*).

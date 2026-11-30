@@ -1,0 +1,22 @@
+Frontend Developer (React) – Mid
+Firma XYZ, Warszawa / zdalnie
+
+Twoje zadania:
+- Tworzenie nowych funkcji aplikacji webowej w React i TypeScript
+- Współpraca z zespołem backendu przy projektowaniu REST API
+- Pisanie testów jednostkowych (Jest)
+
+Wymagania:
+- Min. 3 lata doświadczenia komercyjnego jako Frontend Developer
+- Bardzo dobra znajomość React, TypeScript, HTML i CSS
+- Znajomość Git
+- Język angielski na poziomie B2
+- Komunikatywność i umiejętność pracy w zespole
+
+Mile widziane:
+- Next.js
+- Doświadczenie z Docker
+- Znajomość GraphQL
+
+Oferujemy:
+- Pracę zdalną, prywatną opiekę medyczną, kartę Multisport

@@ -1,3 +1,0 @@
-#!/bin/busybox sh
-/bin/busybox --install -s
-exec /bin/busybox init

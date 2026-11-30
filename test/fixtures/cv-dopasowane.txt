@@ -1,0 +1,24 @@
+Anna Kowalska
+Frontend Developer
+
+Podsumowanie
+Frontend developerka z doświadczeniem w budowaniu aplikacji webowych w React i TypeScript.
+
+Doświadczenie
+03.2021 – obecnie  Frontend Developer, SoftHouse sp. z o.o.
+- Rozwój panelu klienta w React, TypeScript, Redux, Next.js
+- Integracja z REST API i GraphQL
+- Testy w Jest i Cypress, code review w GitHub
+
+07.2019 – 02.2021  Junior Web Developer, Agencja WebPro
+- Strony w HTML, CSS (SCSS), JavaScript, WordPress
+
+Wykształcenie
+2015 – 2019  Politechnika Warszawska, Informatyka, inżynier
+
+Umiejętności
+React, TypeScript, JavaScript, HTML, CSS, Git, Jest, Figma, Scrum
+Praca zespołowa, komunikatywność
+
+Języki
+Angielski – C1

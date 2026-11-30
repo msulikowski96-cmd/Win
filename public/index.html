@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Szansa CV – sprawdź, czy dostaniesz zaproszenie na rozmowę</title>
+  <meta name="description" content="Wklej ofertę pracy, dodaj swoje CV i sprawdź, jakie masz szanse na zaproszenie na rozmowę.">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><path d='M9 17l5 5 9-11' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">✓</span>
+        <span>Szansa CV</span>
+      </div>
+      <span id="mode-badge" class="mode-badge" hidden></span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Czy Twoje CV ma szansę na tę pracę?</h1>
+      <p>Wklej ogłoszenie, dodaj CV i w kilkadziesiąt sekund dowiesz się, jak wypadasz, czego brakuje i co poprawić.</p>
+    </section>
+
+    <form id="form" class="card form" novalidate>
+      <div class="step">
+        <div class="step-head">
+          <span class="step-num">1</span>
+          <label for="job">Opis oferty pracy</label>
+        </div>
+        <textarea id="job" name="job" rows="10" required
+          placeholder="Wklej tutaj całe ogłoszenie: stanowisko, obowiązki, wymagania, mile widziane…"></textarea>
+        <div class="hint"><span id="job-count">0</span> znaków</div>
+      </div>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="step-num">2</span>
+          <span class="label">Twoje CV</span>
+          <div class="tabs" role="tablist">
+            <button type="button" role="tab" class="tab active" data-tab="file" aria-selected="true">Plik</button>
+            <button type="button" role="tab" class="tab" data-tab="text" aria-selected="false">Wklej tekst</button>
+          </div>
+        </div>
+
+        <div id="tab-file" class="tab-panel">
+          <label id="drop" class="drop" for="cv">
+            <input id="cv" name="cv" type="file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain">
+            <span class="drop-icon" aria-hidden="true">📄</span>
+            <span class="drop-title">Przeciągnij CV tutaj lub <u>wybierz plik</u></span>
+            <span class="drop-sub">PDF, DOCX lub TXT · maks. 10 MB</span>
+          </label>
+          <div id="file-chosen" class="file-chosen" hidden>
+            <span class="file-icon" aria-hidden="true">📄</span>
+            <span id="file-name" class="file-name"></span>
+            <button type="button" id="file-clear" class="link-btn">Usuń</button>
+          </div>
+        </div>
+
+        <div id="tab-text" class="tab-panel" hidden>
+          <textarea id="cvText" name="cvText" rows="10"
+            placeholder="Wklej treść swojego CV: doświadczenie, umiejętności, wykształcenie, języki…"></textarea>
+        </div>
+      </div>
+
+      <p id="form-error" class="error" role="alert" hidden></p>
+
+      <button id="submit" class="btn-primary" type="submit">
+        <span class="btn-label">Sprawdź moje szanse</span>
+        <span class="spinner" aria-hidden="true"></span>
+      </button>
+      <p class="privacy">Twoje CV jest analizowane tylko na potrzeby tej oceny i nie jest zapisywane na serwerze.</p>
+    </form>
+
+    <section id="loading" class="card loading" hidden aria-live="polite">
+      <div class="pulse" aria-hidden="true"></div>
+      <p id="loading-text">Czytam ofertę pracy…</p>
+    </section>
+
+    <section id="result" class="result" hidden aria-live="polite">
+      <div id="warning" class="warning" hidden></div>
+
+      <div class="card score-card">
+        <div class="gauge" id="gauge">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="gauge-bg" cx="60" cy="60" r="52"/>
+            <circle class="gauge-fg" cx="60" cy="60" r="52" pathLength="100"/>
+          </svg>
+          <div class="gauge-num"><span id="score">0</span><small>/100</small></div>
+        </div>
+        <div class="score-text">
+          <div id="role" class="role"></div>
+          <h2 id="verdict"></h2>
+          <p id="summary"></p>
+          <div id="method" class="method"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Dopasowanie w kategoriach</h3>
+        <div id="categories" class="categories"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3><span class="dot ok"></span>Co spełniasz</h3>
+          <ul id="matched" class="req-list"></ul>
+        </div>
+        <div class="card">
+          <h3><span class="dot bad"></span>Czego brakuje</h3>
+          <ul id="missing" class="req-list"></ul>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Twoje mocne strony</h3>
+          <ul id="strengths" class="bullets"></ul>
+        </div>
+        <div class="card">
+          <h3>Co poprawić w CV</h3>
+          <ol id="improvements" class="bullets numbered"></ol>
+        </div>
+      </div>
+
+      <div class="card" id="keywords-card">
+        <h3>Słowa kluczowe do dodania</h3>
+        <p class="muted">Dodaj je do CV, jeśli są zgodne z prawdą – rekruterzy i systemy ATS szukają ich dosłownie.</p>
+        <div id="keywords" class="chips"></div>
+      </div>
+
+      <div class="actions">
+        <button id="again" class="btn-secondary" type="button">Sprawdź inne CV lub ofertę</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    Wynik to szacunek, a nie gwarancja – ostateczną decyzję zawsze podejmuje rekruter.
+  </footer>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

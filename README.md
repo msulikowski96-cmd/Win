@@ -1,66 +1,78 @@
-# WebOS 10
+# Szansa CV
 
-A small hobby windowing system in the style of Windows 10. It runs in the browser on both a computer and a phone. Everything is in one file, `index.html`, with no libraries and no build step.
+Aplikacja internetowa, która ocenia, jakie szanse ma Twoje CV na konkretną ofertę pracy.
 
-> This is a fan project. It is not affiliated with Microsoft and does not use their logos.
+1. Wklejasz opis oferty pracy.
+2. Dodajesz swoje CV (PDF, DOCX, TXT) albo wklejasz jego treść.
+3. Dostajesz:
+   - wynik od 0 do 100 (szansa na zaproszenie na rozmowę) i werdykt,
+   - dopasowanie w kategoriach: umiejętności, doświadczenie, wykształcenie, języki,
+   - listę wymagań, które spełniasz (z fragmentem CV, który to potwierdza),
+   - listę braków z oznaczeniem ważności (kluczowe / ważne / mile widziane) i wskazówką,
+   - konkretne poprawki do CV i słowa kluczowe, które warto dodać.
 
-## What's included
+## Jak to działa
 
-- Boot screen, lock screen and sign-in screen
-- Desktop with icons, a context menu (right-click or press and hold on a phone) and wallpapers
-- Taskbar: Start menu with tiles, search, open-app buttons, clock with calendar, Action Center (full screen, dark mode, brightness, Wi-Fi, etc.)
-- Windows: drag, resize, minimize, maximize (double-tap the title bar or drag it to the top edge)
-- **Terminal Linux – a real Linux system** (Linux 4.15 kernel, Ubuntu 18.04 packages) running in the [v86](https://github.com/copy/v86) x86 emulator right in the browser:
-  - a real shell (`ls`, `cd`, `cat`, `vi`, `nano`, `grep`, `awk`... from busybox),
-  - installing programs with `apt install`, e.g. `python3`, `tcc` (C compiler), `lua5.3`, `sqlite3`, `htop`, `vim`, `nethack`, `figlet` (`apt list` shows everything),
-  - **Upload file** button: a file from your phone appears in Linux in `/mnt/pliki` (e.g. a script or a program for Linux i386),
-  - **Files from Linux** button: download a file saved in `/mnt/pliki` or copy it to WebOS Documents,
-  - special keys bar for the phone (Esc, Tab, Ctrl, arrows).
-- **Ubuntu (chmura)** – a full Ubuntu 24.04 desktop (64-bit) in a [GitHub Codespace](https://github.com/features/codespaces), shown in the phone browser through noVNC. It has internet, Firefox, `apt install` for anything, and **Wine** for running many Windows `.exe` programs. The configuration is in `.devcontainer/`; the app in WebOS opens it with one button. See `OTWORZ-UBUNTU.md` for the steps.
-- Apps:
-  - **File Explorer** (Ten komputer, Dokumenty, Obrazy, Pobrane, Muzyka)
-  - **Notepad** (saves files to Dokumenty)
-  - **Calculator**
-  - **Paint** (drawing with a finger or mouse, saves to Obrazy)
-  - **Photos**
-  - **Command Prompt** (`help`, `dir`, `cd`, `type`, `color`, `ping`...)
-  - **Tic-tac-toe** (against the computer or two players)
-  - **Clock** with a stopwatch
-  - **Recycle Bin**
-  - **Settings** (wallpaper, accent color, light/dark mode, 24-hour clock, system reset)
+Aplikacja ma dwa tryby oceny:
 
-Files and settings are saved in the browser's `localStorage`. Linux runs in memory: after a restart it starts clean (only `/mnt/pliki` persists for the session).
+| Tryb | Kiedy działa | Jak ocenia |
+|---|---|---|
+| **Analiza AI** | gdy na serwerze ustawiony jest `ANTHROPIC_API_KEY` | Model Claude czyta ofertę i CV (także skany PDF), wyodrębnia wymagania, porównuje je z doświadczeniem i pisze wskazówki po polsku. |
+| **Tryb podstawowy** | bez klucza API albo gdy AI jest chwilowo niedostępne | Algorytm słów kluczowych: rozpoznaje ok. 120 umiejętności, wymagany staż z oferty i staż z dat w CV, języki z poziomami (A1–C2), wykształcenie i wspólne słownictwo. |
 
-### What does not work and why
+Pliki CV są przetwarzane tylko w pamięci i nie są zapisywane na dysku.
 
-- **Windows programs (.exe)** do not run in the in-browser Terminal Linux or anywhere on the phone itself. Use **Ubuntu (chmura)** with Wine instead: many programs work, but not all (check https://appdb.winehq.org). Real Windows 10 cannot be emulated in a browser and its image is licensed.
-- **No internet inside Linux.** Programs are installed from the repository built into WebOS (the `linux/fs` folder), not from the internet.
-- First launch downloads about 13 MB (emulator, kernel, base system). Programs are downloaded only on `apt install` (Python about 8.5 MB).
-- Linux needs a web server. It works on GitHub Pages or after running `python3 -m http.server`, not when `index.html` is opened straight from a file.
+## Uruchomienie
 
-## How to run it on a phone
+Wymagany Node.js 20 lub nowszy.
 
-### Option 1: GitHub Pages (recommended)
+```bash
+npm install
+npm start
+```
 
-1. On GitHub, open **Settings → Pages** in this repository.
-2. Under *Source*, choose **Deploy from a branch**, then select the branch (e.g. `main`) and the `/ (root)` folder, and click **Save**.
-3. After a minute the page will be available at `https://<your-login>.github.io/<repo-name>/`. Open it in the phone's browser.
-4. Tip: in Chrome on Android choose **⋮ → Add to Home screen**. On iPhone, in Safari choose **Share → Add to Home Screen**. The system will then launch like an app, without the address bar.
+Otwórz http://localhost:3000.
 
-### Option 2: locally
+Żeby włączyć analizę AI, ustaw klucz API Anthropic (do zdobycia na https://console.anthropic.com):
 
-Download the repository, run `python3 -m http.server 8000` in its folder and open `http://localhost:8000`. The rest of WebOS also works when `index.html` is opened directly, but Linux does not.
+```bash
+ANTHROPIC_API_KEY=sk-ant-... npm start
+```
 
-## Project structure
+### Zmienne środowiskowe
 
-- `index.html` – the whole WebOS (HTML, CSS, JavaScript)
-- `v86/` – x86 emulator (BSD-2-Clause license)
-- `vendor/xterm/` – terminal (MIT license)
-- `linux/` – Linux kernel, base system and program repository (sources: `linux/ZRODLA.md`)
-- `tools/linux-build/` – scripts that build the Linux image
-- `.devcontainer/` – Codespace with an Ubuntu desktop, Firefox and Wine (not tested end to end, see below)
-- `OTWORZ-UBUNTU.md` – instructions shown when the Codespace opens
+| Zmienna | Opis | Domyślnie |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | Klucz API Anthropic; bez niego działa tryb podstawowy | – |
+| `ANTHROPIC_MODEL` | Model Claude | `claude-opus-5-5` |
+| `PORT` | Port serwera | `3000` |
+| `RATE_LIMIT_PER_HOUR` | Ile analiz na godzinę może zrobić jeden adres IP | `30` |
 
-## Notes on the Ubuntu Codespace
+## Struktura projektu
 
-The `.devcontainer/` setup was validated statically (valid JSON, shell syntax, the Wine and tool packages resolve on Ubuntu 24.04), but it has **not been run in a real Codespace** from the environment it was written in. The first start may need small fixes. If something fails, open the Codespace terminal and read the log (`Cmd/Ctrl+Shift+P`, then *View Creation Log*).
+```
+server.js              serwer Express i API (/api/status, /api/analyze)
+src/extract.js         odczyt tekstu z PDF, DOCX i TXT
+src/analyze-ai.js      analiza przez Claude (structured outputs)
+src/analyze-local.js   algorytm słów kluczowych (tryb podstawowy)
+src/skills.js          słownik umiejętności i synonimów
+src/schema.js          wspólny format wyniku
+public/                strona (HTML, CSS, JS)
+test/                  testy (npm test)
+```
+
+## API
+
+`POST /api/analyze` (multipart/form-data):
+
+- `job` – opis oferty (wymagane),
+- `cv` – plik CV **albo** `cvText` – treść CV jako tekst,
+- `mode` – opcjonalnie `keywords`, żeby wymusić tryb podstawowy.
+
+Odpowiedź (JSON): `score`, `verdict`, `role`, `summary`, `categoryScores`, `matchedRequirements`, `missingRequirements`, `strengths`, `improvements`, `keywordsToAdd`, `method` (`ai` albo `keywords`) i opcjonalnie `warning`.
+
+## Testy
+
+```bash
+npm test
+```

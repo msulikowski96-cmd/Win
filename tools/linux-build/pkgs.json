@@ -1,2 +1,0 @@
-{"base": ["busybox-static", "nano", "ncurses-base"],
- "repo": ["python3", "lua5.3", "tcc", "htop", "sqlite3", "figlet", "cmatrix", "bc", "sl", "tree", "jq", "vim-tiny", "ncdu", "nethack-console"]}
